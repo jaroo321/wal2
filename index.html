@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Walentynka z jamnikami 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', 'Segoe UI', cursive;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ffd1e8, #ff69b4);
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    body::before {
+      content: "💖 💕 💗 💖 💕 💗";
+      position: absolute;
+      inset: 0;
+      font-size: 3rem;
+      line-height: 4rem;
+      opacity: 0.15;
+      transform: rotate(-15deg);
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      background: linear-gradient(135deg, #fff0f7, #ffe6f0);
+      padding: 40px 25px 45px;
+      border-radius: 30px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      text-align: center;
+      z-index: 1;
+      width: min(92vw, 420px);
+    }
+
+    h1 {
+      color: #ff1493;
+      margin-bottom: 25px;
+      font-size: clamp(1.8rem, 5vw, 2.3rem);
+    }
+
+    .dachshunds {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .dachshunds img {
+      width: 90px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .buttons {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      margin: 0 auto;
+    }
+
+    button {
+      position: absolute;
+      padding: 18px 36px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    #yes {
+      background: linear-gradient(135deg, #ff1493, #ff69b4);
+      color: white;
+      left: 10%;
+      top: 80px;
+    }
+
+    #no {
+      background: linear-gradient(135deg, #ff9acb, #ffb6d9);
+      color: white;
+      left: 55%;
+      top: 80px;
+    }
+
+    .message {
+      display: none;
+      margin-top: 25px;
+      font-size: 1.5rem;
+      color: #ff1493;
+      animation: pop 0.6s ease forwards;
+    }
+
+    .big-dachshund {
+      position: fixed;
+      left: 50%;
+      bottom: -200px;
+      transform: translateX(-50%);
+      font-size: 8rem;
+      z-index: 999;
+      transition: bottom 0.6s ease;
+      pointer-events: none;
+    }
+
+    .big-dachshund.show {
+      bottom: 20px;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 6s infinite ease-in-out;
+      opacity: 0.85;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-60px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💖 Daga, czy zostaniesz moją walentynką? 💖</h1>
+
+    <div class="dachshunds">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Dachshund_smooth_coat.jpg" alt="jamnik" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Dachshund_red.jpg" alt="jamnik" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Dachshund_black_and_tan.jpg" alt="jamnik" />
+    </div>
+
+    <div class="buttons">
+      <button id="yes">Tak 💕</button>
+      <button id="no">Nie 🙈</button>
+    </div>
+
+    <div class="message" id="message">YAY!!! 🐕💖 Wiedziałem!!!</div>
+    <div class="big-dachshund" id="bigDachshund">🐕</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const container = document.querySelector('.buttons');
+    const message = document.getElementById('message');
+    const bigDachshund = document.getElementById('bigDachshund');
+
+    function moveNo(e) {
+      if (e) e.preventDefault();
+      const maxX = container.clientWidth - noBtn.offsetWidth;
+      const maxY = container.clientHeight - noBtn.offsetHeight;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    // iPhone + komputer
+    noBtn.addEventListener('touchstart', moveNo);
+    noBtn.addEventListener('mouseover', moveNo);
+    noBtn.addEventListener('click', moveNo);
+
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+      bigDachshund.classList.add('show');
+
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = Math.random() > 0.5 ? '💖' : '🐕';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = Math.random() * 100 + 'vh';
+        heart.style.animationDelay = Math.random() * 3 + 's';
+        document.body.appendChild(heart);
+      }
+    });
+  </script>
+</body>
+</html>
